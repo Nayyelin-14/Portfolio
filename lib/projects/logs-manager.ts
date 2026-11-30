@@ -4,7 +4,7 @@ export const logsManager: ProjectDetail = {
   slug: "logs-manager",
   title: "Logs Manager – Mini SIEM",
   summary:
-    "Logs Manager – Mini SIEM: a complete log management appliance with multi-source ingestion, normalization, search, dashboard, alerting, and 7-day retention. Ingests from syslog (UDP/TCP 514), HTTP POST /ingest, file batch uploads, and a bruteforce simulator; normalizes 7 source types into a common schema stored in PostgreSQL JSONB + GIN; serves search, dashboard KPIs, alerting with dedupe + notifications, and admin/viewer RBAC with server-side tenant isolation. 49/49 backend tests passing. Deployed as Docker Appliance and SaaS (Vercel frontend + Render backend + Neon + Upstash).",
+    "Logs Manager – Mini SIEM: a log management appliance that solves fragmented log visibility by centralizing syslog, HTTP, and file-upload events into one searchable store with alerting and tenant-isolated RBAC. Multi-source ingestion normalizes 7 source types into a common schema in PostgreSQL JSONB + GIN, with dashboard KPIs, idempotent alert rules, and 7-day retention. Deployed as a Docker Compose appliance and as SaaS (Vercel + Render + Neon + Upstash).",
   status: "completed",
   privacy: "open-source",
   technologies: [
@@ -23,37 +23,37 @@ export const logsManager: ProjectDetail = {
   githubUrl: "https://github.com/Nayyelin-14/Logs-Manager",
   screenshots: [],
   overview: {
-    title: "Complete log management appliance with multi-source ingestion and alerting",
+    title: "Centralized log management with alerting and tenant isolation",
     steps: [
       {
         number: "01",
         title: "Multi-source ingestion",
         description:
-          "Syslog UDP/TCP on port 514, HTTP POST /ingest, file batch uploads, and a bruteforce simulator. All events pass through source-specific parsers before validation and insert.",
+          "Syslog UDP/TCP on port 514, HTTP POST /ingest, and file batch uploads. Events pass through source-specific parsers before validation and insert.",
       },
       {
         number: "02",
         title: "Common schema normalization",
         description:
-          "7 source types normalized into a common schema stored in PostgreSQL JSONB + GIN with deterministic SHA256 deduplication IDs.",
+          "7 source types normalized into one schema stored in PostgreSQL JSONB + GIN with deterministic SHA256 deduplication IDs.",
       },
       {
         number: "03",
         title: "Search, dashboard, and alerting",
         description:
-          "FastAPI search endpoint with filters, dashboard KPIs and charts, alert rules with idempotent dedupe and cooldown windows.",
+          "Filtered search with cursor pagination, dashboard KPIs and charts, and idempotent alert rules with cooldown windows.",
       },
       {
         number: "04",
         title: "RBAC and tenant isolation",
         description:
-          "Admin views all tenants; Viewer forced to their own tenant on every query. Verified row-level isolation.",
+          "Admin views all tenants; Viewer is restricted to their own tenant on every query.",
       },
       {
         number: "05",
         title: "Retention and operations",
         description:
-          "7-day retention with deletion-based purge run hourly. 49/49 backend tests passing.",
+          "7-day retention with a deletion-based purge run hourly by a background worker.",
       },
     ],
   },
@@ -71,7 +71,7 @@ export const logsManager: ProjectDetail = {
         number: "02",
         title: "Search and stats API",
         description:
-          "FastAPI serves tenant-scoped, parameterized SQL queries with cursor pagination and filters. Stats endpoint serves dashboard KPIs, top lists, and timeline buckets.",
+          "FastAPI serves tenant-scoped SQL queries with cursor pagination and filters. Stats endpoint serves dashboard KPIs, top lists, and timeline buckets.",
       },
       {
         number: "03",
@@ -83,7 +83,7 @@ export const logsManager: ProjectDetail = {
         number: "04",
         title: "Authentication and sessions",
         description:
-          "HttpOnly cookies with CSRF double-submit protection. Login/logout verified end-to-end.",
+          "HttpOnly cookies with CSRF double-submit protection.",
       },
     ],
   },
@@ -95,7 +95,6 @@ export const logsManager: ProjectDetail = {
       "Alert dedupe keys with cooldown windows to prevent notification storms",
       "Deletion-based retention: DELETE FROM events WHERE ingested_at < cutoff, run hourly",
       "HttpOnly cookies + CSRF double-submit for secure session management",
-      "49/49 backend tests passing",
     ],
   },
 };
