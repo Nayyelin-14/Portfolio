@@ -377,6 +377,17 @@ export const ProjectsSection = ({
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3">
+                {selectedProject.figmaUrl && (
+                  <a
+                    href={selectedProject.figmaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Figma design</span>
+                  </a>
+                )}
                 {selectedProject.liveUrl && (
                   <a
                     href={selectedProject.liveUrl}

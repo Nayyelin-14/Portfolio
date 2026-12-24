@@ -7,6 +7,7 @@ export interface Project {
   image: string;
   technologies: string[];
   liveUrl?: string;
+  figmaUrl?: string;
   githubUrl?: string;
   featured: boolean;
   details: string[];

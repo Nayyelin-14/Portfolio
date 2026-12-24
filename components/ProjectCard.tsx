@@ -210,6 +210,20 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
               {t("common.viewProject")}
             </Link>
           )}
+          {project.figmaUrl && (
+            <a
+              href={project.figmaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-sm font-medium transition-colors ml-2 ${
+                isDark
+                  ? "text-purple-400 hover:text-purple-300"
+                  : "text-purple-600 hover:text-purple-700"
+              }`}
+            >
+              Figma design
+            </a>
+          )}
         </div>
       </div>
     </article>
