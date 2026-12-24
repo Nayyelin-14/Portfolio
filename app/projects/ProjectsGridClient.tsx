@@ -19,6 +19,11 @@ const CATEGORY_CONFIG: Record<string, { label: string; icon: string; color: stri
     icon: "☕",
     color: "bg-blue-500 text-white",
   },
+  "php-laravel": {
+    label: "PHP Laravel",
+    icon: "🐘",
+    color: "bg-red-500 text-white",
+  },
   "nodejs-express": {
     label: "Node.js + Express",
     icon: "🟢",
@@ -47,7 +52,7 @@ export const ProjectsGridClient = () => {
     {} as Record<string, typeof data.projects>,
   );
 
-  const categoryOrder = ["python-fastapi", "java-backend", "nodejs-express", "nextjs-fullstack"];
+  const categoryOrder = ["python-fastapi", "java-backend", "php-laravel", "nodejs-express", "nextjs-fullstack"];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

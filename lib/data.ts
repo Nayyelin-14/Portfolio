@@ -112,7 +112,7 @@ export const portfolioData: PortfolioData = {
         "React Hook Form",
         "Zod",
       ],
-      category: "nextjs-fullstack",
+      category: "php-laravel",
       figmaUrl: "https://www.figma.com/proto/72NV4NqCDz2gWWPHAVKlX8/Untitled?node-id=2002-917&t=2xUncHan9W1m4VEp-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2002%3A917&show-proto-sidebar=1",
       featured: true,
       details: [],
