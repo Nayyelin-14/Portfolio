@@ -10,6 +10,7 @@ import { taskManagement } from "./task-management";
 import { nextFurniture } from "./nextfurniture";
 import { energyTracker } from "./energy-tracker";
 import { logsManager } from "./logs-manager";
+import { shareplate } from "./shareplate";
 
 export const allProjects: ProjectDetail[] = [
   logsManager,
@@ -23,6 +24,7 @@ export const allProjects: ProjectDetail[] = [
   interviewPrep,
   taskManagement,
   nextFurniture,
+  shareplate,
 ];
 
 export function getProjectBySlug(slug: string): ProjectDetail | undefined {
