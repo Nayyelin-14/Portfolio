@@ -84,9 +84,10 @@ const visualMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 interface ProjectCardProps {
   project: Project;
+  onViewProject?: (project: Project) => void;
 }
 
-export const ProjectCard = ({ project }: ProjectCardProps) => {
+export const ProjectCard = ({ project, onViewProject }: ProjectCardProps) => {
   const { isDark } = useTheme();
   const { t } = useTranslation();
   const Visual = visualMap[project.slug];
@@ -198,9 +199,9 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         </div>
 
         <div className="mt-4">
-          {slug && (
-            <Link
-              href={`/projects/${slug}`}
+          {onViewProject ? (
+            <button
+              onClick={() => onViewProject(project)}
               className={`text-sm font-medium transition-colors ${
                 isDark
                   ? "text-blue-400 hover:text-blue-300"
@@ -208,7 +209,20 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
               }`}
             >
               {t("common.viewProject")}
-            </Link>
+            </button>
+          ) : (
+            slug && (
+              <Link
+                href={`/projects/${slug}`}
+                className={`text-sm font-medium transition-colors ${
+                  isDark
+                    ? "text-blue-400 hover:text-blue-300"
+                    : "text-blue-600 hover:text-blue-700"
+                }`}
+              >
+                {t("common.viewProject")}
+              </Link>
+            )
           )}
           {project.figmaUrl && (
             <a
